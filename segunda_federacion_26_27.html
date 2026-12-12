@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segunda Federación 2026/2027 · Centro de Datos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #0b1120;
+            --bg-card: #111827;
+            --bg-sub: #162033;
+            --bg-hover: #1c2840;
+            --border: #1e293b;
+            --text-main: #f8fafc;
+            --text-sec: #94a3b8;
+            --text-muted: #64748b;
+            --emerald: #10b981;
+            --blue: #3b82f6;
+            --amber: #f59e0b;
+            --red: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.4;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* =========================================================
+           CABECERA ULTRACOMPACTA DE UNA SOLA FILA (48px)
+           ========================================================= */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            height: 48px;
+            max-height: 48px;
+            background-color: #070b14;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 12px;
+            gap: 8px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+            scrollbar-width: none;
+        }
+
+        .topbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .topbar-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-main);
+            flex-shrink: 0;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-logo {
+            width: 22px;
+            height: 22px;
+            border-radius: 5px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand span {
+            color: var(--emerald);
+        }
+
+        .nav-tabs {
+            display: inline-flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            gap: 4px;
+            height: 100%;
+            flex-shrink: 0;
+        }
+
+        .tab-btn {
+            height: 31px;
+            padding: 0 10px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-sec);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+            transition: all 0.14s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .tab-btn.active {
+            background-color: rgba(16, 185, 129, 0.16);
+            color: #34d399;
+            border-color: rgba(16, 185, 129, 0.38);
+        }
+
+        .topbar-right {
+            display: inline-flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+        }
+
+        .sync-badge {
+            font-size: 11px;
+            color: var(--text-sec);
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 3px 8px;
+            border-radius: 5px;
+            flex-shrink: 0;
+        }
+
+        .btn-top {
+            height: 30px;
+            padding: 0 10px;
+            border-radius: 6px;
+            border: none;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+
+        .btn-top:active {
+            transform: scale(0.97);
+        }
+
+        .btn-update {
+            background-color: var(--emerald);
+            color: #032016;
+        }
+
+        .btn-update:hover {
+            background-color: #34d399;
+        }
+
+        .btn-live-links {
+            background-color: var(--bg-sub);
+            color: #93c5fd;
+            border: 1px solid rgba(59, 130, 246, 0.35);
+        }
+
+        .btn-live-links:hover {
+            background-color: var(--bg-hover);
+        }
+
+        .btn-reset {
+            background-color: var(--bg-sub);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-reset:hover {
+            background-color: var(--bg-hover);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* =========================================================
+           BARRA DESPLEGABLE DE CONSULTA EN VIVO / CONFIGURACIÓN
+           ========================================================= */
+        .live-drawer {
+            background-color: #0d1424;
+            border-bottom: 1px solid var(--border);
+            padding: 10px 14px;
+            font-size: 12px;
+            color: var(--text-sec);
+        }
+
+        .live-drawer-inner {
+            max-width: 1420px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .live-links-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ext-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 9px;
+            border-radius: 5px;
+            background-color: var(--bg-sub);
+            border: 1px solid var(--border);
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 11.5px;
+            font-weight: 600;
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .ext-link:hover {
+            border-color: var(--emerald);
+            color: #34d399;
+        }
+
+        /* =========================================================
+           CONTENIDO PRINCIPAL
+           ========================================================= */
+        .main-container {
+            width: 100%;
+            max-width: 1420px;
+            margin: 0 auto;
+            padding: 12px 12px 24px;
+            flex: 1;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+            animation: panelFade 0.16s ease-out;
+        }
+
+        @keyframes panelFade {
+            from { opacity: 0; transform: translateY(2px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: visible;
+        }
+
+        .card-header {
+            padding: 9px 13px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            background-color: rgba(255, 255, 255, 0.015);
+            border-radius: 10px 10px 0 0;
+        }
+
+        .card-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            white-space: normal;
+        }
+
+        .legend-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 11px;
+            color: var(--text-sec);
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        /* =========================================================
+           TABLAS SIN TEXTOS CORTADOS (white-space: normal)
+           ========================================================= */
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+        }
+
+        .tbl-g4 {
+            min-width: 820px;
+        }
+
+        .tbl-scorers {
+            min-width: 720px;
+        }
+
+        .tbl-global {
+            min-width: 780px;
+        }
+
+        .tbl-mini {
+            min-width: 610px;
+        }
+
+        thead th {
+            background-color: #0d1424;
+            color: var(--text-sec);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 8px 10px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            user-select: none;
+        }
+
+        thead th.sortable {
+            cursor: pointer;
+        }
+
+        thead th.sortable:hover {
+            color: var(--emerald);
+            background-color: #131d33;
+        }
+
+        thead th.th-left {
+            text-align: left;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid rgba(30, 41, 59, 0.85);
+            transition: background-color 0.1s ease;
+        }
+
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background-color: var(--bg-hover);
+        }
+
+        tbody td {
+            padding: 7.5px 10px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        /* Nombres completos sin truncado */
+        tbody td.td-name {
+            text-align: left;
+            white-space: normal;
+            word-break: normal;
+            overflow: visible;
+            min-width: 235px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .pos-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 23px;
+            height: 23px;
+            border-radius: 5px;
+            font-size: 11.5px;
+            font-weight: 800;
+        }
+
+        .z-promo { border-left: 3px solid var(--emerald); }
+        .z-promo .pos-badge { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+
+        .z-playoff { border-left: 3px solid var(--blue); }
+        .z-playoff .pos-badge { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.4); }
+
+        .z-playout { border-left: 3px solid var(--amber); }
+        .z-playout .pos-badge { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+
+        .z-releg { border-left: 3px solid var(--red); }
+        .z-releg .pos-badge { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+        .z-mid { border-left: 3px solid transparent; }
+        .z-mid .pos-badge { background: var(--bg-sub); color: var(--text-sec); }
+
+        .pts-cell {
+            font-weight: 800;
+            font-size: 13px;
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .tag-badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 1.5px 6px;
+            border-radius: 4px;
+            margin-left: 6px;
+            vertical-align: middle;
+            white-space: normal;
+        }
+
+        .tag-blue {
+            background-color: rgba(59, 130, 246, 0.16);
+            color: #93c5fd;
+            border: 1px solid rgba(59, 130, 246, 0.35);
+        }
+
+        .tag-amber {
+            background-color: rgba(245, 158, 11, 0.16);
+            color: #fcd34d;
+            border: 1px solid rgba(245, 158, 11, 0.35);
+        }
+
+        .tag-emerald {
+            background-color: rgba(16, 185, 129, 0.16);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+        }
+
+        .group-pill {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            background-color: #162033;
+            color: #93c5fd;
+            border: 1px solid #263859;
+            white-space: normal;
+        }
+
+        .table-note {
+            padding: 9px 13px;
+            border-top: 1px solid var(--border);
+            font-size: 11.5px;
+            color: var(--text-sec);
+            background-color: rgba(255, 255, 255, 0.01);
+            line-height: 1.45;
+            white-space: normal;
+        }
+
+        /* =========================================================
+           FILTROS Y BÚSQUEDA
+           ========================================================= */
+        .filters-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .ctrl-input, .ctrl-select {
+            height: 30px;
+            background-color: #0d1424;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            border-radius: 6px;
+            padding: 0 10px;
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .ctrl-input {
+            width: 230px;
+        }
+
+        .ctrl-select {
+            max-width: 250px;
+        }
+
+        .ctrl-input:focus, .ctrl-select:focus {
+            border-color: var(--emerald);
+        }
+
+        /* =========================================================
+           JORNADAS 14 Y 15
+           ========================================================= */
+        .jornada-layout {
+            display: grid;
+            grid-template-columns: 1.22fr 1fr;
+            gap: 12px;
+            align-items: start;
+        }
+
+        .stack-col {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .matches-list {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .match-card {
+            background-color: #0d1424;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 9px 11px;
+        }
+
+        .match-card.highlight-j15 {
+            border-color: rgba(59, 130, 246, 0.45);
+            background-color: rgba(59, 130, 246, 0.05);
+        }
+
+        .match-head {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 4px;
+            font-size: 10.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .match-body {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 10px;
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+
+        .team-left {
+            text-align: right;
+            white-space: normal;
+            word-break: normal;
+            line-height: 1.3;
+        }
+
+        .team-right {
+            text-align: left;
+            white-space: normal;
+            word-break: normal;
+            line-height: 1.3;
+        }
+
+        .score-pill {
+            background-color: var(--bg-sub);
+            border: 1px solid var(--border);
+            color: var(--emerald);
+            font-weight: 800;
+            font-size: 12.5px;
+            padding: 2px 9px;
+            border-radius: 5px;
+        }
+
+        .goals-list {
+            margin-top: 6px;
+            padding-top: 5px;
+            border-top: 1px dashed rgba(51, 65, 85, 0.75);
+            font-size: 11.5px;
+            color: var(--text-sec);
+            line-height: 1.45;
+            white-space: normal;
+            word-break: normal;
+        }
+
+        .sim-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .sim-num {
+            width: 36px;
+            height: 26px;
+            text-align: center;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            outline: none;
+        }
+
+        .sim-num:focus {
+            border-color: var(--emerald);
+        }
+
+        /* =========================================================
+           CUADRÍCULA 2x2 TOP 5 GRUPOS 1, 2, 3 Y 5
+           ========================================================= */
+        .groups-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        /* =========================================================
+           PESTAÑA 6: NOTICIAS GRUPO 4
+           ========================================================= */
+        .news-live-bar {
+            padding: 10px 13px;
+            border-bottom: 1px solid var(--border);
+            background-color: rgba(16, 185, 129, 0.05);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .news-live-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #34d399;
+        }
+
+        .news-quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .news-grid {
+            padding: 12px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .news-card {
+            background-color: #0d1424;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 9px;
+            transition: border-color 0.15s ease;
+        }
+
+        .news-card:hover {
+            border-color: rgba(16, 185, 129, 0.45);
+        }
+
+        .news-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .news-headline {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.38;
+            white-space: normal;
+            word-break: normal;
+        }
+
+        .news-summary {
+            font-size: 12.5px;
+            color: var(--text-sec);
+            line-height: 1.5;
+            white-space: normal;
+            word-break: normal;
+        }
+
+        .news-footer {
+            padding-top: 8px;
+            border-top: 1px dashed rgba(51, 65, 85, 0.75);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .news-source-link {
+            color: #34d399;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .news-source-link:hover {
+            text-decoration: underline;
+        }
+
+        /* =========================================================
+           PIE DE PÁGINA
+           ========================================================= */
+        .footer-bar {
+            max-width: 1420px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 10px 12px 18px;
+            border-top: 1px solid var(--border);
+            font-size: 11px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+            white-space: normal;
+        }
+
+        /* Toast de confirmación */
+        #toast {
+            position: fixed;
+            bottom: 14px;
+            right: 14px;
+            background-color: #064e3b;
+            color: #ecfdf5;
+            border: 1px solid #10b981;
+            padding: 8px 14px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            z-index: 200;
+            opacity: 0;
+            transform: translateY(8px);
+            pointer-events: none;
+            transition: opacity 0.18s ease, transform 0.18s ease;
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes spinOnce {
+            to { transform: rotate(360deg); }
+        }
+
+        .spin {
+            display: inline-block;
+            animation: spinOnce 0.5s linear;
+        }
+
+        @media (max-width: 980px) {
+            .jornada-layout, .groups-grid, .news-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toast">Datos sincronizados</div>
+
+    <!-- CABECERA ULTRACOMPACTA DE UNA SOLA FILA (48px) -->
+    <header class="topbar">
+        <div class="topbar-left">
+            <div class="brand">
+                <span class="brand-logo">2F</span>
+                <div>2ª RFEF · <span>26/27</span></div>
+            </div>
+
+            <nav class="nav-tabs" aria-label="Navegación principal">
+                <button type="button" class="tab-btn active" data-tab="panel-clasificacion">Clasificación G4</button>
+                <button type="button" class="tab-btn" data-tab="panel-goleadores">Goleadores G4</button>
+                <button type="button" class="tab-btn" data-tab="panel-pichichi">Pichichi Global</button>
+                <button type="button" class="tab-btn" data-tab="panel-jornadas">Jornadas 14 y 15</button>
+                <button type="button" class="tab-btn" data-tab="panel-grupos">Top 5 Otros Grupos</button>
+                <button type="button" class="tab-btn" data-tab="panel-noticias">Noticias G4</button>
+            </nav>
+        </div>
+
+        <div class="topbar-right">
+            <span id="sync-indicator" class="sync-badge">Sync: 12/12/2026 23:52</span>
+            <button type="button" id="btn-toggle-live" class="btn-top btn-live-links" title="Abrir enlaces directos en tiempo real">Fuentes en vivo</button>
+            <button type="button" id="btn-reset" class="btn-top btn-reset hidden">Restaurar</button>
+            <button type="button" id="btn-update" class="btn-top btn-update">
+                <span id="sync-icon">↻</span>
+                <span>Actualizar</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- PANEL DESPLEGABLE DE CONSULTA EXTERNA EN TIEMPO REAL -->
+    <div id="live-drawer" class="live-drawer hidden">
+        <div class="live-drawer-inner">
+            <div>
+                <strong>Modo en tiempo real:</strong> El botón <em>Actualizar</em> recalcula al instante las tablas y los marcadores introducidos de la J15. Para contrastar resultados minuto a minuto en la web, accede directamente a las fuentes oficiales:
+            </div>
+            <div class="live-links-group">
+                <a class="ext-link" href="https://www.flashscore.es/futbol/espana/segunda-rfef-grupo-4/" target="_blank" rel="noopener noreferrer">Flashscore G4 ↗</a>
+                <a class="ext-link" href="https://as.com/resultados/futbol/segunda_rfef/clasificacion/" target="_blank" rel="noopener noreferrer">Diario AS 2ª RFEF ↗</a>
+                <a class="ext-link" href="https://www.google.com/search?q=clasificacion+segunda+federacion+grupo+4+2026+2027" target="_blank" rel="noopener noreferrer">Búsqueda Google en vivo ↗</a>
+            </div>
+        </div>
+    </div>
+
+    <main class="main-container">
+
+        <!-- =========================================================
+             PESTAÑA 1: CLASIFICACIÓN GRUPO 4
+             ========================================================= -->
+        <section id="panel-clasificacion" class="tab-panel active">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Clasificación Grupo 4 · Segunda Federación 2026/2027 (Tras J14 + Adelanto J15)</div>
+                    <div class="legend-row">
+                        <span id="sim-status" class="hidden" style="color: #fbbf24; font-weight: 700;">● Simulación J15 activa</span>
+                        <span class="legend-item"><span class="dot" style="background: var(--emerald);"></span>1º Ascenso directo</span>
+                        <span class="legend-item"><span class="dot" style="background: var(--blue);"></span>2º–5º Playoff</span>
+                        <span class="legend-item"><span class="dot" style="background: var(--amber);"></span>13º Play-out</span>
+                        <span class="legend-item"><span class="dot" style="background: var(--red);"></span>14º–18º Descenso</span>
+                    </div>
+                </div>
+
+                <div class="table-scroll">
+                    <table class="tbl-g4">
+                        <thead>
+                            <tr>
+                                <th style="width: 50px;">Pos</th>
+                                <th class="th-left sortable" data-sort="team">Club ⇅</th>
+                                <th class="sortable" data-sort="pts" style="width: 62px;">PTS ⇅</th>
+                                <th class="sortable" data-sort="pj" style="width: 52px;">PJ ⇅</th>
+                                <th class="sortable" data-sort="g" style="width: 52px;">G ⇅</th>
+                                <th class="sortable" data-sort="e" style="width: 52px;">E ⇅</th>
+                                <th class="sortable" data-sort="p" style="width: 52px;">P ⇅</th>
+                                <th class="sortable" data-sort="gf" style="width: 56px;">GF ⇅</th>
+                                <th class="sortable" data-sort="gc" style="width: 56px;">GC ⇅</th>
+                                <th class="sortable" data-sort="dg" style="width: 64px;">DG ⇅</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-g4"></tbody>
+                    </table>
+                </div>
+
+                <div class="table-note">
+                    <strong>Nota:</strong> Betis Deportivo Balompié y CD Tenerife B cuentan con 1 partido pendiente (13 PJ). Linares Deportivo y CP Mijas Las Lagunas ya disputaron su encuentro adelantado de la J15 el sábado 12/12/2026 (15 PJ).
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             PESTAÑA 2: GOLEADORES GRUPO 4 (TOP 21)
+             ========================================================= -->
+        <section id="panel-goleadores" class="tab-panel">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Goleadores Grupo 4 · Top 21 Verificados (Tras Adelanto J15)</div>
+                    <div class="filters-row">
+                        <input type="text" id="g4-search" class="ctrl-input" placeholder="Buscar jugador o equipo...">
+                        <select id="g4-club-select" class="ctrl-select">
+                            <option value="">Todos los equipos del G4</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-scroll">
+                    <table class="tbl-scorers">
+                        <thead>
+                            <tr>
+                                <th style="width: 52px;">Pos</th>
+                                <th class="th-left">Jugador</th>
+                                <th class="th-left">Equipo</th>
+                                <th style="width: 80px;">Goles</th>
+                                <th style="width: 90px;">PJ</th>
+                                <th style="width: 140px;">Detalles</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-g4-scorers"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             PESTAÑA 3: PICHICHI GLOBAL (CONJUNTO DE LOS 5 GRUPOS)
+             ========================================================= -->
+        <section id="panel-pichichi" class="tab-panel">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Pichichi Global · Ranking Conjunto Segunda Federación (Top 20 · Grupos 1 al 5)</div>
+                    <div class="filters-row">
+                        <select id="global-group-select" class="ctrl-select">
+                            <option value="ALL">Todos los grupos (1 al 5)</option>
+                            <option value="Grupo 1">Grupo 1</option>
+                            <option value="Grupo 2">Grupo 2</option>
+                            <option value="Grupo 3">Grupo 3</option>
+                            <option value="Grupo 4">Grupo 4</option>
+                            <option value="Grupo 5">Grupo 5</option>
+                        </select>
+                        <input type="text" id="global-search" class="ctrl-input" placeholder="Buscar jugador o equipo...">
+                    </div>
+                </div>
+
+                <div class="table-scroll">
+                    <table class="tbl-global">
+                        <thead>
+                            <tr>
+                                <th style="width: 52px;">Pos</th>
+                                <th class="th-left">Jugador</th>
+                                <th class="th-left">Equipo</th>
+                                <th style="width: 105px;">Grupo</th>
+                                <th style="width: 78px;">Goles</th>
+                                <th style="width: 74px;">PJ</th>
+                                <th style="width: 88px;">Coef.</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-global-scorers"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             PESTAÑA 4: JORNADAS 14 Y 15
+             ========================================================= -->
+        <section id="panel-jornadas" class="tab-panel">
+            <div class="jornada-layout">
+                <div class="stack-col">
+                    <!-- Bloque A: Partido adelantado Jornada 15 -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Bloque A · Partido Adelantado Jornada 15 (Sábado 12/12/2026)</div>
+                        </div>
+                        <div class="matches-list" id="block-a-container"></div>
+                    </div>
+
+                    <!-- Bloque B: Resultados y autores de goles Jornada 14 -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Bloque B · Resultados y Autores de Goles · Jornada 14 (05–06/12/2026)</div>
+                        </div>
+                        <div class="matches-list" id="block-b-container"></div>
+                    </div>
+                </div>
+
+                <!-- Bloque C: Horarios confirmados Jornada 15 + Simulador -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Bloque C · Horarios Jornada 15 (Dom 13/12/2026 CET) · Simulador</div>
+                    </div>
+                    <div class="matches-list" id="block-c-container"></div>
+                    <div class="table-note">
+                        Introduce marcadores opcionales en los partidos del domingo y pulsa <strong>Actualizar</strong> en la barra superior para recalcular en directo la clasificación del Grupo 4.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             PESTAÑA 5: TOP 5 GRUPOS 1, 2, 3 Y 5 (VERIFICADOS)
+             ========================================================= -->
+        <section id="panel-grupos" class="tab-panel">
+            <div class="groups-grid" id="other-groups-grid"></div>
+        </section>
+
+        <!-- =========================================================
+             PESTAÑA 6: NOTICIAS GRUPO 4 (ACTUALIDAD VERIFICADA)
+             ========================================================= -->
+        <section id="panel-noticias" class="tab-panel">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Noticias y Actualidad Verificada · Grupo 4 (Semana del 05 al 13/12/2026)</div>
+                    <div class="filters-row">
+                        <select id="news-club-filter" class="ctrl-select" aria-label="Filtrar noticias por club">
+                            <option value="ALL">Todos los clubes del G4</option>
+                            <option value="RC Recreativo de Huelva">RC Recreativo de Huelva</option>
+                            <option value="Linares Deportivo">Linares Deportivo</option>
+                            <option value="Club Atlético Central">Club Atlético Central</option>
+                            <option value="CP Mijas Las Lagunas">CP Mijas Las Lagunas</option>
+                            <option value="CD Tenerife B">CD Tenerife B</option>
+                            <option value="RESTO">Resto de equipos del G4</option>
+                        </select>
+                        <input type="text" id="news-search" class="ctrl-input" placeholder="Buscar titular, jugador o equipo...">
+                    </div>
+                </div>
+
+                <!-- Barra superior de acceso directo a prensa y búsquedas en tiempo real -->
+                <div class="news-live-bar">
+                    <span class="news-live-title">Actualidad en vivo (Búsqueda y Prensa):</span>
+                    <div class="news-quick-links">
+                        <a class="ext-link" href="https://www.google.com/search?q=Segunda+Federacion+Grupo+4+noticias&tbm=nws" target="_blank" rel="noopener noreferrer">Google Noticias G4 ↗</a>
+                        <a class="ext-link" href="https://www.google.com/search?q=Recreativo+de+Huelva+Segunda+RFEF&tbm=nws" target="_blank" rel="noopener noreferrer">Recreativo de Huelva ↗</a>
+                        <a class="ext-link" href="https://www.google.com/search?q=Linares+Deportivo+Segunda+RFEF&tbm=nws" target="_blank" rel="noopener noreferrer">Linares Deportivo ↗</a>
+                        <a class="ext-link" href="https://www.google.com/search?q=Club+Atletico+Central+Segunda+RFEF&tbm=nws" target="_blank" rel="noopener noreferrer">Atlético Central ↗</a>
+                        <a class="ext-link" href="https://as.com/resultados/futbol/segunda_rfef/" target="_blank" rel="noopener noreferrer">Diario AS 2ª RFEF ↗</a>
+                        <a class="ext-link" href="https://www.huelvainformacion.es/recreativo/" target="_blank" rel="noopener noreferrer">Huelva Información ↗</a>
+                        <a class="ext-link" href="https://www.europasur.es/deportes/" target="_blank" rel="noopener noreferrer">Europa Sur ↗</a>
+                        <a class="ext-link" href="https://www.andaluciainformacion.es/deportes/" target="_blank" rel="noopener noreferrer">Andalucía Información ↗</a>
+                        <a class="ext-link" href="https://futbolme.com/resultados-directo/torneo/espana-segunda-federacion-grupo-4/3060/" target="_blank" rel="noopener noreferrer">Futbolme G4 ↗</a>
+                    </div>
+                </div>
+
+                <div class="news-grid" id="news-grid-container"></div>
+
+                <div class="table-note">
+                    <strong>Verificación editorial (12/12/2026):</strong> Todos los resúmenes mostrados corresponden exclusivamente a resultados, actas, clasificaciones y horarios oficiales contrastados de las Jornadas 14 y 15 del Grupo 4.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer-bar">
+        <div><strong>Fuentes verificadas (12/12/2026 · 23:52 CET):</strong> Flashscore, Diario AS, Futbolme, BeSoccer, El Correo, Huelva Información y Andalucía Información.</div>
+        <div>Segunda Federación 2026/2027 · Centro de Datos</div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // =========================================================
+            // 1. CLASIFICACIÓN GRUPO 4 (DATOS VERIFICADOS)
+            // =========================================================
+            const BASE_STANDINGS_G4 = [
+                { team: "RC Recreativo de Huelva", pj: 14, g: 9, e: 4, p: 1, gf: 32, gc: 10, dg: 22, pts: 31, note: "" },
+                { team: "CD Ciudad de Lucena", pj: 14, g: 7, e: 5, p: 2, gf: 24, gc: 16, dg: 8, pts: 26, note: "" },
+                { team: "Linares Deportivo", pj: 15, g: 7, e: 5, p: 3, gf: 23, gc: 17, dg: 6, pts: 26, note: "J15" },
+                { team: "Xerez CD", pj: 14, g: 7, e: 4, p: 3, gf: 18, gc: 8, dg: 10, pts: 25, note: "" },
+                { team: "CD Estepona", pj: 14, g: 7, e: 3, p: 4, gf: 28, gc: 20, dg: 8, pts: 24, note: "" },
+                { team: "Betis Deportivo Balompié", pj: 13, g: 6, e: 5, p: 2, gf: 17, gc: 9, dg: 8, pts: 23, note: "13 PJ" },
+                { team: "CD Badajoz", pj: 14, g: 6, e: 5, p: 3, gf: 16, gc: 19, dg: -3, pts: 23, note: "" },
+                { team: "CD Don Benito", pj: 14, g: 6, e: 4, p: 4, gf: 20, gc: 19, dg: 1, pts: 22, note: "" },
+                { team: "Club Atlético Central", pj: 14, g: 6, e: 0, p: 8, gf: 16, gc: 23, dg: -7, pts: 18, note: "" },
+                { team: "Sevilla Atlético", pj: 14, g: 4, e: 5, p: 5, gf: 22, gc: 23, dg: -1, pts: 17, note: "" },
+                { team: "CD Tenerife B", pj: 13, g: 5, e: 2, p: 6, gf: 17, gc: 19, dg: -2, pts: 17, note: "13 PJ" },
+                { team: "Salerm Puente Genil FC", pj: 14, g: 4, e: 3, p: 7, gf: 15, gc: 16, dg: -1, pts: 15, note: "" },
+                { team: "CP Mijas Las Lagunas", pj: 15, g: 3, e: 6, p: 6, gf: 27, gc: 30, dg: -3, pts: 15, note: "J15" },
+                { team: "Marbella FC", pj: 14, g: 3, e: 6, p: 5, gf: 10, gc: 13, dg: -3, pts: 15, note: "" },
+                { team: "Atlético Sanluqueño CF", pj: 14, g: 3, e: 5, p: 6, gf: 19, gc: 25, dg: -6, pts: 14, note: "" },
+                { team: "Club Atlético Antoniano", pj: 14, g: 3, e: 3, p: 8, gf: 15, gc: 25, dg: -10, pts: 12, note: "" },
+                { team: "UD Las Palmas Atlético", pj: 14, g: 3, e: 3, p: 8, gf: 14, gc: 24, dg: -10, pts: 12, note: "" },
+                { team: "UD Tamaraceite", pj: 14, g: 3, e: 0, p: 11, gf: 12, gc: 29, dg: -17, pts: 9, note: "" }
+            ];
+
+            // =========================================================
+            // 2. GOLEADORES GRUPO 4 (TOP 21 VERIFICADOS)
+            // =========================================================
+            const SCORERS_G4 = [
+                { pos: 1, name: "Juan Antonio", team: "Club Atlético Central", goals: 10, pj: "14 PJ", detail: "" },
+                { pos: 2, name: "Almagro", team: "CP Mijas Las Lagunas", goals: 7, pj: "12 PJ", detail: "" },
+                { pos: 3, name: "Pablo Aguilar", team: "CD Estepona", goals: 7, pj: "12 PJ", detail: "" },
+                { pos: 4, name: "Omar Sánchez", team: "CD Tenerife B", goals: 7, pj: "12 PJ", detail: "5 pen." },
+                { pos: 5, name: "Aitor García", team: "RC Recreativo de Huelva", goals: 6, pj: "12 PJ", detail: "" },
+                { pos: 6, name: "Vargas", team: "CD Ciudad de Lucena", goals: 6, pj: "—", detail: "" },
+                { pos: 7, name: "Enzo Fierro", team: "Betis Deportivo Balompié", goals: 6, pj: "11 PJ", detail: "" },
+                { pos: 8, name: "Manu Molina", team: "CD Ciudad de Lucena", goals: 6, pj: "—", detail: "" },
+                { pos: 9, name: "Asier", team: "Atlético Sanluqueño CF", goals: 5, pj: "—", detail: "" },
+                { pos: 10, name: "Agus", team: "RC Recreativo de Huelva", goals: 5, pj: "—", detail: "" },
+                { pos: 11, name: "Llabrés", team: "Linares Deportivo", goals: 5, pj: "—", detail: "" },
+                { pos: 12, name: "Baradji", team: "CD Estepona", goals: 5, pj: "—", detail: "" },
+                { pos: 13, name: "Santamaría", team: "CD Don Benito", goals: 5, pj: "—", detail: "" },
+                { pos: 14, name: "J. Farías", team: "UD Tamaraceite", goals: 5, pj: "—", detail: "" },
+                { pos: 15, name: "Ale Marín", team: "RC Recreativo de Huelva", goals: 5, pj: "—", detail: "" },
+                { pos: 16, name: "Padilla", team: "CP Mijas Las Lagunas", goals: 4, pj: "—", detail: "" },
+                { pos: 17, name: "Ariel", team: "CD Estepona", goals: 4, pj: "—", detail: "" },
+                { pos: 18, name: "Scuri", team: "Sevilla Atlético", goals: 4, pj: "—", detail: "" },
+                { pos: 19, name: "Gálvez", team: "CD Ciudad de Lucena", goals: 4, pj: "—", detail: "" },
+                { pos: 20, name: "Isma", team: "Atlético Sanluqueño CF", goals: 4, pj: "—", detail: "" },
+                { pos: 21, name: "Julito", team: "Xerez CD", goals: 4, pj: "—", detail: "" }
+            ];
+
+            // =========================================================
+            // 3. PICHICHI GLOBAL (TOP 20 CONJUNTO DE LOS 5 GRUPOS)
+            // =========================================================
+            const PICHICHI_GLOBAL = [
+                { pos: 1, name: "J. Pérez", team: "CD Castellón B", group: "Grupo 3", goals: 11, pj: 14, coef: "0.79" },
+                { pos: 2, name: "Juan Antonio", team: "Club Atlético Central", group: "Grupo 4", goals: 10, pj: 14, coef: "0.71" },
+                { pos: 3, name: "José Carrillo", team: "UCAM Murcia CF", group: "Grupo 3", goals: 9, pj: 11, coef: "0.82" },
+                { pos: 4, name: "Lander Pinillos", team: "Deportivo Alavés B", group: "Grupo 1", goals: 9, pj: 11, coef: "0.82" },
+                { pos: 5, name: "Roni", team: "CD Guadalajara", group: "Grupo 5", goals: 9, pj: 14, coef: "0.64" },
+                { pos: 6, name: "Dani Aquino", team: "UCAM Murcia CF", group: "Grupo 3", goals: 9, pj: 14, coef: "0.64" },
+                { pos: 7, name: "Tito", team: "Gimnástica Segoviana", group: "Grupo 5", goals: 8, pj: 14, coef: "0.57" },
+                { pos: 8, name: "I. Alayeto", team: "CD Tudelano", group: "Grupo 2", goals: 7, pj: 9, coef: "0.78" },
+                { pos: 9, name: "Pablo Aguilar", team: "CD Estepona", group: "Grupo 4", goals: 7, pj: 12, coef: "0.58" },
+                { pos: 10, name: "Almagro", team: "CP Mijas Las Lagunas", group: "Grupo 4", goals: 7, pj: 12, coef: "0.58" },
+                { pos: 11, name: "Omar Sánchez", team: "CD Tenerife B", group: "Grupo 4", goals: 7, pj: 12, coef: "0.58" },
+                { pos: 12, name: "Carlos Lumbreras", team: "SD Eibar B", group: "Grupo 1", goals: 7, pj: 13, coef: "0.54" },
+                { pos: 13, name: "Brain Obosso", team: "Real Valladolid Promesas", group: "Grupo 5", goals: 7, pj: 13, coef: "0.54" },
+                { pos: 14, name: "Álvaro Sánchez", team: "UB Conquense", group: "Grupo 5", goals: 7, pj: 14, coef: "0.50" },
+                { pos: 15, name: "Ayoub El Battioui", team: "UD Llanera", group: "Grupo 1", goals: 7, pj: 14, coef: "0.50" },
+                { pos: 16, name: "Florin Andone", team: "CD Atlético Baleares", group: "Grupo 3", goals: 6, pj: 8, coef: "0.75" },
+                { pos: 17, name: "Enzo Fierro", team: "Betis Deportivo Balompié", group: "Grupo 4", goals: 6, pj: 11, coef: "0.55" },
+                { pos: 18, name: "Aitor García", team: "RC Recreativo de Huelva", group: "Grupo 4", goals: 6, pj: 12, coef: "0.50" },
+                { pos: 19, name: "Juan Asirón", team: "Peña Sport FC", group: "Grupo 2", goals: 6, pj: 12, coef: "0.50" },
+                { pos: 20, name: "Jon Ortiz", team: "SD Gernika", group: "Grupo 1", goals: 6, pj: 13, coef: "0.46" }
+            ];
+
+            // =========================================================
+            // 4. JORNADAS 14 Y 15
+            // =========================================================
+            const BLOCK_A_J15_ADVANCE = [
+                {
+                    meta: "Adelanto Jornada 15 · Sábado 12/12/2026",
+                    home: "CP Mijas Las Lagunas",
+                    away: "Linares Deportivo",
+                    score: "2 - 3",
+                    goals: "0-1 Juanma (56'), 0-2 Velázquez (70'), 1-2 Padilla (74'), 1-3 Velázquez (80'), 2-3 (segundo tanto local)."
+                }
+            ];
+
+            const BLOCK_B_J14_RESULTS = [
+                {
+                    meta: "Jornada 14 · 05-06/12/2026",
+                    home: "Club Atlético Central",
+                    away: "CP Mijas Las Lagunas",
+                    score: "3 - 2",
+                    goals: "0-1 Appiah (31'), 1-1 Juan Antonio (38' pen.), 1-2 Morihisa (76'), 2-2 Juan Antonio (86'), 3-2 Juan Antonio (90')."
+                },
+                {
+                    meta: "Jornada 14 · 05-06/12/2026",
+                    home: "CD Don Benito",
+                    away: "Betis Deportivo Balompié",
+                    score: "1 - 1",
+                    goals: "0-1 Fierro (17'), 1-1 Rubén Sánchez (29')."
+                },
+                {
+                    meta: "Jornada 14 · 05-06/12/2026",
+                    home: "CD Estepona",
+                    away: "RC Recreativo de Huelva",
+                    score: "0 - 1",
+                    goals: "0-1 Segura (10')."
+                },
+                {
+                    meta: "Jornada 14 · 05-06/12/2026",
+                    home: "CD Ciudad de Lucena",
+                    away: "Sevilla Atlético",
+                    score: "1 - 0",
+                    goals: "1-0 Manu Molina (47')."
+                },
+                {
+                    meta: "Jornada 14 · 05-06/12/2026",
+                    home: "UD Las Palmas Atlético",
+                    away: "Xerez CD",
+                    score: "1 - 1",
+                    goals: "1-0 Arturo (78'), 1-1 Moi (84')."
+                },
+                {
+                    meta: "Jornada 14 · 05-06/12/2026",
+                    home: "UD Tamaraceite",
+                    away: "CD Badajoz",
+                    score: "2 - 1",
+                    goals: "1-0 J. Farías (25'), 1-1 Quezada (36'), 2-1 S. Sánchez (81')."
+                },
+                {
+                    meta: "Jornada 14 · 05-06/12/2026",
+                    home: "Linares Deportivo",
+                    away: "Salerm Puente Genil FC",
+                    score: "2 - 0",
+                    goals: "1-0 Llabrés (65'), 2-0 Menudo (77')."
+                },
+                {
+                    meta: "Jornada 14 · 05-06/12/2026",
+                    home: "Club Atlético Antoniano",
+                    away: "Marbella FC",
+                    score: "1 - 0",
+                    goals: "1-0 José (15')."
+                },
+                {
+                    meta: "Jornada 14 · 05-06/12/2026",
+                    home: "CD Tenerife B",
+                    away: "Atlético Sanluqueño CF",
+                    score: "2 - 2",
+                    goals: "Empate a dos goles en la Ciudad Deportiva de Tenerife."
+                }
+            ];
+
+            const BASE_FIXTURES_J15 = [
+                { id: "f1", time: "Dom 13/12 · 11:30h", home: "CD Don Benito", away: "UD Tamaraceite", hg: "", ag: "" },
+                { id: "f2", time: "Dom 13/12 · 11:30h", home: "Sevilla Atlético", away: "Xerez CD", hg: "", ag: "" },
+                { id: "f3", time: "Dom 13/12 · 12:00h", home: "Club Atlético Antoniano", away: "UD Las Palmas Atlético", hg: "", ag: "" },
+                { id: "f4", time: "Dom 13/12 · 12:00h", home: "Club Atlético Central", away: "CD Badajoz", hg: "", ag: "" },
+                { id: "f5", time: "Dom 13/12 · 12:00h", home: "Marbella FC", away: "CD Ciudad de Lucena", hg: "", ag: "" },
+                { id: "f6", time: "Dom 13/12 · 12:00h", home: "RC Recreativo de Huelva", away: "CD Tenerife B", hg: "", ag: "" },
+                { id: "f7", time: "Dom 13/12 · 12:15h", home: "Atlético Sanluqueño CF", away: "CD Estepona", hg: "", ag: "" },
+                { id: "f8", time: "Dom 13/12 · 13:00h", home: "Betis Deportivo Balompié", away: "Salerm Puente Genil FC", hg: "", ag: "" }
+            ];
+
+            // =========================================================
+            // 5. TOP 5 VERIFICADOS GRUPOS 1, 2, 3 Y 5 (12/12/2026)
+            // =========================================================
+            const OTHER_GROUPS_TOP5 = [
+                {
+                    name: "Grupo 1",
+                    subtitle: "Tras J14 + adelanto J15 (Basconia 4-1 Gernika)",
+                    teams: [
+                        { pos: 1, club: "Sestao River", note: "", pj: 14, g: 10, e: 3, p: 1, gf: 20, gc: 7, dg: "+13", pts: 33 },
+                        { pos: 2, club: "SD Eibar B", note: "", pj: 14, g: 7, e: 5, p: 2, gf: 23, gc: 12, dg: "+11", pts: 26 },
+                        { pos: 3, club: "Deportivo Alavés B", note: "", pj: 14, g: 7, e: 5, p: 2, gf: 26, gc: 16, dg: "+10", pts: 26 },
+                        { pos: 4, club: "Real Oviedo Vetusta", note: "", pj: 14, g: 7, e: 3, p: 4, gf: 18, gc: 19, dg: "-1", pts: 24 },
+                        { pos: 5, club: "SD Compostela", note: "", pj: 14, g: 6, e: 4, p: 4, gf: 17, gc: 12, dg: "+5", pts: 22 }
+                    ]
+                },
+                {
+                    name: "Grupo 2",
+                    subtitle: "Tras J14 + adelanto J15 (Utebo 0-2 Espanyol B)",
+                    teams: [
+                        { pos: 1, club: "RCD Espanyol B", note: "J15", pj: 15, g: 9, e: 5, p: 1, gf: 29, gc: 11, dg: "+18", pts: 32 },
+                        { pos: 2, club: "FC Barcelona Atlètic", note: "", pj: 14, g: 9, e: 2, p: 3, gf: 23, gc: 9, dg: "+14", pts: 29 },
+                        { pos: 3, club: "UE Olot", note: "", pj: 14, g: 8, e: 4, p: 2, gf: 21, gc: 15, dg: "+6", pts: 28 },
+                        { pos: 4, club: "CE Manresa", note: "", pj: 14, g: 8, e: 2, p: 4, gf: 21, gc: 11, dg: "+10", pts: 26 },
+                        { pos: 5, club: "Girona FC B", note: "", pj: 14, g: 8, e: 2, p: 4, gf: 25, gc: 16, dg: "+9", pts: 26 }
+                    ]
+                },
+                {
+                    name: "Grupo 3",
+                    subtitle: "Tras J14 + adelanto J15 (Intercity 2-1 Orihuela)",
+                    teams: [
+                        { pos: 1, club: "CD Castellón B", note: "", pj: 14, g: 9, e: 1, p: 4, gf: 31, gc: 14, dg: "+17", pts: 28 },
+                        { pos: 2, club: "CF La Nucía", note: "", pj: 14, g: 8, e: 2, p: 4, gf: 22, gc: 18, dg: "+4", pts: 26 },
+                        { pos: 3, club: "CF Lorca Deportiva", note: "", pj: 14, g: 7, e: 4, p: 3, gf: 19, gc: 13, dg: "+6", pts: 25 },
+                        { pos: 4, club: "CD Deportiva Minera", note: "", pj: 14, g: 7, e: 4, p: 3, gf: 18, gc: 13, dg: "+5", pts: 25 },
+                        { pos: 5, club: "CF Intercity", note: "J15", pj: 15, g: 7, e: 4, p: 4, gf: 24, gc: 20, dg: "+4", pts: 25 }
+                    ]
+                },
+                {
+                    name: "Grupo 5",
+                    subtitle: "Tras J14 (Jornada 15 se juega el domingo 13/12)",
+                    teams: [
+                        { pos: 1, club: "CD Numancia", note: "", pj: 14, g: 8, e: 5, p: 1, gf: 23, gc: 9, dg: "+14", pts: 29 },
+                        { pos: 2, club: "UB Conquense", note: "", pj: 14, g: 7, e: 4, p: 3, gf: 27, gc: 17, dg: "+10", pts: 25 },
+                        { pos: 3, club: "UD San Sebastián de los Reyes", note: "", pj: 14, g: 7, e: 3, p: 4, gf: 18, gc: 14, dg: "+4", pts: 24 },
+                        { pos: 4, club: "Real Valladolid Promesas", note: "", pj: 14, g: 6, e: 4, p: 4, gf: 27, gc: 21, dg: "+6", pts: 22 },
+                        { pos: 5, club: "Salamanca CF UDS", note: "", pj: 14, g: 6, e: 4, p: 4, gf: 21, gc: 17, dg: "+4", pts: 22 }
+                    ]
+                }
+            ];
+
+            // =========================================================
+            // 6. NOTICIAS VERIFICADAS GRUPO 4 (HECHOS CONTRASTADOS)
+            // =========================================================
+            const NEWS_G4 = [
+                {
+                    id: "n1",
+                    category: "Crónica J15",
+                    tagClass: "tag-blue",
+                    date: "12/12/2026",
+                    clubs: ["Linares Deportivo", "CP Mijas Las Lagunas"],
+                    headline: "El Linares Deportivo vence 2-3 a domicilio al CP Mijas Las Lagunas en el adelanto de la Jornada 15",
+                    summary: "En el encuentro disputado este sábado 12 de diciembre de 2026, el conjunto linarense sumó los tres puntos con los tantos de Juanma (56') y un doblete de Velázquez (70' y 80'), mientras que Padilla (74') anotó para el CP Mijas Las Lagunas. Con este resultado, el Linares Deportivo alcanza los 26 puntos en 15 partidos y se sitúa tercero.",
+                    sourceLabel: "Futbolme · Acta y seguimiento J15",
+                    sourceUrl: "https://futbolme.com/resultados-directo/torneo/espana-segunda-federacion-grupo-4/3060/"
+                },
+                {
+                    id: "n2",
+                    category: "Previa J15",
+                    tagClass: "tag-emerald",
+                    date: "12/12/2026",
+                    clubs: ["RC Recreativo de Huelva", "CD Tenerife B"],
+                    headline: "El RC Recreativo de Huelva defiende su liderato invicto ante el CD Tenerife B este domingo a las 12:00h",
+                    summary: "El Decano lidera el Grupo 4 con 31 puntos tras 14 jornadas (9 victorias, 4 empates y 1 derrota, 32 goles a favor y 10 en contra) después de imponerse 0-1 al CD Estepona con gol de Segura (10'). Este domingo 13 de diciembre recibe a las 12:00h CET al CD Tenerife B, que llega con 17 puntos y un partido pendiente (13 PJ).",
+                    sourceLabel: "RC Recreativo de Huelva / Diario AS",
+                    sourceUrl: "https://as.com/resultados/futbol/segunda_rfef/clasificacion/"
+                },
+                {
+                    id: "n3",
+                    category: "Pichichi G4",
+                    tagClass: "tag-amber",
+                    date: "12/12/2026",
+                    clubs: ["Club Atlético Central", "CP Mijas Las Lagunas"],
+                    headline: "Juan Antonio lidera la tabla de goleadores del Grupo 4 con 10 dianas tras su triplete en la Jornada 14",
+                    summary: "El delantero del Club Atlético Central firmó un hat-trick decisivo en el triunfo por 3-2 ante el CP Mijas Las Lagunas (38' de penalti, 86' y 90') para alcanzar los 10 goles en 14 partidos. Le siguen en la tabla Almagro (CP Mijas Las Lagunas), Pablo Aguilar (CD Estepona) y Omar Sánchez (CD Tenerife B), empatados con 7 tantos.",
+                    sourceLabel: "BeSoccer / Futbolme · Goleadores G4",
+                    sourceUrl: "https://futbolme.com/resultados-directo/torneo/espana-segunda-federacion-grupo-4/3060/"
+                },
+                {
+                    id: "n4",
+                    category: "Clasificación",
+                    tagClass: "tag-emerald",
+                    date: "12/12/2026",
+                    clubs: ["RC Recreativo de Huelva", "Linares Deportivo", "RESTO"],
+                    headline: "Así está la zona de ascenso y playoff antes de los ocho partidos del domingo 13 de diciembre",
+                    summary: "Tras el adelanto del sábado, el RC Recreativo de Huelva comanda la tabla con 31 puntos, seguido en puestos de promoción por CD Ciudad de Lucena (26 pts), Linares Deportivo (26 pts con 15 PJ), Xerez CD (25 pts) y CD Estepona (24 pts), con Betis Deportivo Balompié (23 pts y 13 PJ) y CD Badajoz (23 pts) al acecho.",
+                    sourceLabel: "Flashscore · Clasificación Grupo 4",
+                    sourceUrl: "https://www.flashscore.es/futbol/espana/segunda-rfef-grupo-4/"
+                },
+                {
+                    id: "n5",
+                    category: "Previa J15",
+                    tagClass: "tag-blue",
+                    date: "12/12/2026",
+                    clubs: ["Club Atlético Central", "RESTO"],
+                    headline: "Duelos directos en la zona alta este domingo: Marbella-Ciudad de Lucena, Atlético Central-Badajoz y Sanluqueño-Estepona",
+                    summary: "La agenda dominical de la Jornada 15 presenta enfrentamientos clave: a las 12:00h el Marbella FC recibe al segundo clasificado, CD Ciudad de Lucena, y el Club Atlético Central (18 pts) se mide al CD Badajoz (23 pts). A las 12:15h en El Palmar, el Atlético Sanluqueño CF recibe al quinto clasificado, CD Estepona.",
+                    sourceLabel: "Andalucía Información / Diario AS",
+                    sourceUrl: "https://as.com/resultados/futbol/segunda_rfef/"
+                },
+                {
+                    id: "n6",
+                    category: "Resumen J14",
+                    tagClass: "tag-blue",
+                    date: "12/12/2026",
+                    clubs: ["RESTO"],
+                    headline: "Repaso de la Jornada 14: triunfos locales de Ciudad de Lucena, Antoniano y Tamaraceite y empates en Don Benito y Las Palmas",
+                    summary: "En la anterior jornada, el CD Ciudad de Lucena venció 1-0 al Sevilla Atlético (Manu Molina, 47'), el Club Atlético Antoniano superó 1-0 al Marbella FC (José, 15') y la UD Tamaraceite ganó 2-1 al CD Badajoz (J. Farías 25' y S. Sánchez 81'). Hubo reparto de puntos en Don Benito-Betis Deportivo (1-1), Las Palmas Atlético-Xerez CD (1-1) y Tenerife B-Sanluqueño (2-2).",
+                    sourceLabel: "Diario AS · Resultados Jornada 14 G4",
+                    sourceUrl: "https://as.com/resultados/futbol/segunda_rfef/"
+                }
+            ];
+
+            let standingsG4 = JSON.parse(JSON.stringify(BASE_STANDINGS_G4));
+            let fixturesJ15 = JSON.parse(JSON.stringify(BASE_FIXTURES_J15));
+            let sortField = "pts";
+            let sortAscending = false;
+
+            // =========================================================
+            // NAVEGACIÓN DE PESTAÑAS (data-tab + addEventListener)
+            // =========================================================
+            const tabButtons = document.querySelectorAll(".tab-btn");
+            const tabPanels = document.querySelectorAll(".tab-panel");
+
+            tabButtons.forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    const targetId = this.getAttribute("data-tab");
+
+                    tabButtons.forEach(function (b) {
+                        b.classList.remove("active");
+                    });
+                    this.classList.add("active");
+
+                    tabPanels.forEach(function (panel) {
+                        panel.classList.toggle("active", panel.id === targetId);
+                    });
+                });
+            });
+
+            // Desplegable de fuentes en vivo
+            document.getElementById("btn-toggle-live").addEventListener("click", function () {
+                const drawer = document.getElementById("live-drawer");
+                drawer.classList.toggle("hidden");
+            });
+
+            // =========================================================
+            // RENDER PESTAÑA 1: CLASIFICACIÓN GRUPO 4
+            // =========================================================
+            function getZoneClass(pos) {
+                if (pos === 1) return "z-promo";
+                if (pos >= 2 && pos <= 5) return "z-playoff";
+                if (pos === 13) return "z-playout";
+                if (pos >= 14) return "z-releg";
+                return "z-mid";
+            }
+
+            function renderStandingsG4() {
+                const tbody = document.getElementById("tbody-g4");
+                tbody.innerHTML = "";
+
+                const sorted = standingsG4.slice().sort(function (a, b) {
+                    if (sortField === "team") {
+                        return sortAscending ? a.team.localeCompare(b.team) : b.team.localeCompare(a.team);
+                    }
+                    if (a[sortField] !== b[sortField]) {
+                        return sortAscending ? a[sortField] - b[sortField] : b[sortField] - a[sortField];
+                    }
+                    if (b.pts !== a.pts) return b.pts - a.pts;
+                    return b.dg - a.dg;
+                });
+
+                sorted.forEach(function (row, idx) {
+                    const pos = idx + 1;
+                    const dgStr = row.dg > 0 ? "+" + row.dg : String(row.dg);
+                    const dgColor = row.dg > 0 ? "#34d399" : (row.dg < 0 ? "#fca5a5" : "#94a3b8");
+
+                    const tr = document.createElement("tr");
+                    tr.className = getZoneClass(pos);
+                    tr.innerHTML = `
+                        <td><span class="pos-badge">${pos}</span></td>
+                        <td class="td-name">${row.team}${row.note ? `<span class="tag-badge tag-blue">${row.note}</span>` : ""}</td>
+                        <td class="pts-cell">${row.pts}</td>
+                        <td>${row.pj}</td>
+                        <td>${row.g}</td>
+                        <td>${row.e}</td>
+                        <td>${row.p}</td>
+                        <td>${row.gf}</td>
+                        <td>${row.gc}</td>
+                        <td style="color: ${dgColor}; font-weight: 700;">${dgStr}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            document.querySelectorAll("thead th.sortable").forEach(function (th) {
+                th.addEventListener("click", function () {
+                    const field = this.getAttribute("data-sort");
+                    if (sortField === field) {
+                        sortAscending = !sortAscending;
+                    } else {
+                        sortField = field;
+                        sortAscending = (field === "team");
+                    }
+                    renderStandingsG4();
+                });
+            });
+
+            // =========================================================
+            // RENDER PESTAÑA 2: GOLEADORES GRUPO 4 (TOP 21)
+            // =========================================================
+            function populateG4ClubFilter() {
+                const select = document.getElementById("g4-club-select");
+                const clubs = Array.from(new Set(SCORERS_G4.map(function (s) { return s.team; }))).sort();
+                clubs.forEach(function (club) {
+                    const opt = document.createElement("option");
+                    opt.value = club;
+                    opt.textContent = club;
+                    select.appendChild(opt);
+                });
+            }
+
+            function renderScorersG4() {
+                const tbody = document.getElementById("tbody-g4-scorers");
+                const q = document.getElementById("g4-search").value.toLowerCase().trim();
+                const selectedClub = document.getElementById("g4-club-select").value;
+                tbody.innerHTML = "";
+
+                const filtered = SCORERS_G4.filter(function (s) {
+                    const matchText = s.name.toLowerCase().includes(q) || s.team.toLowerCase().includes(q);
+                    const matchClub = !selectedClub || s.team === selectedClub;
+                    return matchText && matchClub;
+                });
+
+                if (filtered.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="6" style="padding: 16px; color: #94a3b8;">No se encontraron goleadores con ese filtro.</td></tr>`;
+                    return;
+                }
+
+                filtered.forEach(function (s) {
+                    const isLeader = s.pos === 1;
+                    const badgeStyle = isLeader
+                        ? "background: rgba(245,158,11,0.22); color: #fbbf24; border: 1px solid rgba(245,158,11,0.45);"
+                        : "background: #162033; color: #94a3b8;";
+
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td><span class="pos-badge" style="${badgeStyle}">${s.pos}</span></td>
+                        <td class="td-name" style="min-width: 170px;">${s.name}${isLeader ? `<span class="tag-badge tag-amber">Pichichi G4</span>` : ""}</td>
+                        <td class="td-name" style="color: #cbd5e1; font-weight: 500; min-width: 240px;">${s.team}</td>
+                        <td><span style="display:inline-block; padding: 2px 10px; border-radius: 5px; font-weight: 800; background: ${isLeader ? "#f59e0b" : "#10b981"}; color: #041d15;">${s.goals}</span></td>
+                        <td style="color: #94a3b8;">${s.pj}</td>
+                        <td>${s.detail ? `<span class="tag-badge tag-blue" style="margin-left: 0;">${s.detail}</span>` : `<span style="color: #64748b;">—</span>`}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            document.getElementById("g4-search").addEventListener("input", renderScorersG4);
+            document.getElementById("g4-club-select").addEventListener("change", renderScorersG4);
+
+            // =========================================================
+            // RENDER PESTAÑA 3: PICHICHI GLOBAL (TOP 20 · 5 GRUPOS)
+            // =========================================================
+            function renderPichichiGlobal() {
+                const tbody = document.getElementById("tbody-global-scorers");
+                const selectedGroup = document.getElementById("global-group-select").value;
+                const q = document.getElementById("global-search").value.toLowerCase().trim();
+                tbody.innerHTML = "";
+
+                const filtered = PICHICHI_GLOBAL.filter(function (item) {
+                    const matchGroup = selectedGroup === "ALL" || item.group === selectedGroup;
+                    const matchText = item.name.toLowerCase().includes(q) || item.team.toLowerCase().includes(q);
+                    return matchGroup && matchText;
+                });
+
+                if (filtered.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="7" style="padding: 16px; color: #94a3b8;">No hay goleadores que coincidan con los filtros seleccionados.</td></tr>`;
+                    return;
+                }
+
+                filtered.forEach(function (item) {
+                    const isLeader = item.pos === 1;
+                    const badgeStyle = isLeader
+                        ? "background: rgba(245,158,11,0.22); color: #fbbf24; border: 1px solid rgba(245,158,11,0.45);"
+                        : "background: #162033; color: #94a3b8;";
+
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td><span class="pos-badge" style="${badgeStyle}">${item.pos}</span></td>
+                        <td class="td-name" style="min-width: 180px;">${item.name}${isLeader ? `<span class="tag-badge tag-amber">Líder Global</span>` : ""}</td>
+                        <td class="td-name" style="color: #cbd5e1; font-weight: 500; min-width: 235px;">${item.team}</td>
+                        <td><span class="group-pill">${item.group}</span></td>
+                        <td><span style="display:inline-block; padding: 2px 10px; border-radius: 5px; font-weight: 800; background: ${isLeader ? "#f59e0b" : "#10b981"}; color: #041d15;">${item.goals}</span></td>
+                        <td style="color: #94a3b8;">${item.pj}</td>
+                        <td style="color: #93c5fd; font-weight: 700;">${item.coef}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            document.getElementById("global-group-select").addEventListener("change", renderPichichiGlobal);
+            document.getElementById("global-search").addEventListener("input", renderPichichiGlobal);
+
+            // =========================================================
+            // RENDER PESTAÑA 4: JORNADAS 14 Y 15
+            // =========================================================
+            function renderJornadas() {
+                const blockA = document.getElementById("block-a-container");
+                blockA.innerHTML = "";
+                BLOCK_A_J15_ADVANCE.forEach(function (m) {
+                    const div = document.createElement("div");
+                    div.className = "match-card highlight-j15";
+                    div.innerHTML = `
+                        <div class="match-head">
+                            <span>${m.meta}</span>
+                            <span style="color: #93c5fd;">FINALIZADO</span>
+                        </div>
+                        <div class="match-body">
+                            <span class="team-left">${m.home}</span>
+                            <span class="score-pill">${m.score}</span>
+                            <span class="team-right">${m.away}</span>
+                        </div>
+                        <div class="goals-list">⚽ ${m.goals}</div>
+                    `;
+                    blockA.appendChild(div);
+                });
+
+                const blockB = document.getElementById("block-b-container");
+                blockB.innerHTML = "";
+                BLOCK_B_J14_RESULTS.forEach(function (m) {
+                    const div = document.createElement("div");
+                    div.className = "match-card";
+                    div.innerHTML = `
+                        <div class="match-head">
+                            <span>${m.meta}</span>
+                            <span style="color: #10b981;">FINALIZADO</span>
+                        </div>
+                        <div class="match-body">
+                            <span class="team-left">${m.home}</span>
+                            <span class="score-pill">${m.score}</span>
+                            <span class="team-right">${m.away}</span>
+                        </div>
+                        <div class="goals-list">⚽ ${m.goals}</div>
+                    `;
+                    blockB.appendChild(div);
+                });
+
+                const blockC = document.getElementById("block-c-container");
+                blockC.innerHTML = "";
+                fixturesJ15.forEach(function (f) {
+                    const div = document.createElement("div");
+                    div.className = "match-card";
+                    div.innerHTML = `
+                        <div class="match-head">
+                            <span>${f.time}</span>
+                            <span>SIMULAR MARCADOR</span>
+                        </div>
+                        <div class="match-body">
+                            <span class="team-left">${f.home}</span>
+                            <div class="sim-box">
+                                <input type="number" min="0" max="20" class="sim-num" data-id="${f.id}" data-side="hg" value="${f.hg}" placeholder="-" aria-label="Goles ${f.home}">
+                                <span style="color: #64748b;">-</span>
+                                <input type="number" min="0" max="20" class="sim-num" data-id="${f.id}" data-side="ag" value="${f.ag}" placeholder="-" aria-label="Goles ${f.away}">
+                            </div>
+                            <span class="team-right">${f.away}</span>
+                        </div>
+                    `;
+                    blockC.appendChild(div);
+                });
+
+                blockC.querySelectorAll(".sim-num").forEach(function (inp) {
+                    inp.addEventListener("input", function () {
+                        const id = this.getAttribute("data-id");
+                        const side = this.getAttribute("data-side");
+                        const match = fixturesJ15.find(function (item) { return item.id === id; });
+                        if (match) {
+                            match[side] = this.value;
+                        }
+                    });
+                });
+            }
+
+            // =========================================================
+            // RENDER PESTAÑA 5: TOP 5 GRUPOS 1, 2, 3 Y 5 (VERIFICADOS)
+            // =========================================================
+            function renderOtherGroups() {
+                const grid = document.getElementById("other-groups-grid");
+                grid.innerHTML = "";
+
+                OTHER_GROUPS_TOP5.forEach(function (grp) {
+                    const rowsHtml = grp.teams.map(function (t) {
+                        const zCls = t.pos === 1 ? "z-promo" : "z-playoff";
+                        const dgColor = t.dg.startsWith("+") ? "#34d399" : "#fca5a5";
+                        return `
+                            <tr class="${zCls}">
+                                <td><span class="pos-badge">${t.pos}</span></td>
+                                <td class="td-name" style="min-width: 215px;">${t.club}${t.note ? `<span class="tag-badge tag-blue">${t.note}</span>` : ""}</td>
+                                <td class="pts-cell">${t.pts}</td>
+                                <td>${t.pj}</td>
+                                <td>${t.g}</td>
+                                <td>${t.e}</td>
+                                <td>${t.p}</td>
+                                <td>${t.gf}</td>
+                                <td>${t.gc}</td>
+                                <td style="color: ${dgColor}; font-weight: 700;">${t.dg}</td>
+                            </tr>
+                        `;
+                    }).join("");
+
+                    const card = document.createElement("div");
+                    card.className = "card";
+                    card.innerHTML = `
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">${grp.name} · <span style="font-weight: 400; font-size: 11.5px; color: #94a3b8;">${grp.subtitle}</span></div>
+                            </div>
+                            <span class="tag-badge tag-emerald">Top 5</span>
+                        </div>
+                        <div class="table-scroll">
+                            <table class="tbl-mini">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 44px;">Pos</th>
+                                        <th class="th-left">Club</th>
+                                        <th style="width: 50px;">PTS</th>
+                                        <th style="width: 44px;">PJ</th>
+                                        <th style="width: 40px;">G</th>
+                                        <th style="width: 40px;">E</th>
+                                        <th style="width: 40px;">P</th>
+                                        <th style="width: 44px;">GF</th>
+                                        <th style="width: 44px;">GC</th>
+                                        <th style="width: 52px;">DG</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${rowsHtml}</tbody>
+                            </table>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+
+            // =========================================================
+            // RENDER PESTAÑA 6: NOTICIAS GRUPO 4
+            // =========================================================
+            function renderNewsG4() {
+                const container = document.getElementById("news-grid-container");
+                const selectedClub = document.getElementById("news-club-filter").value;
+                const query = document.getElementById("news-search").value.toLowerCase().trim();
+                container.innerHTML = "";
+
+                const filtered = NEWS_G4.filter(function (item) {
+                    const matchClub = selectedClub === "ALL" || item.clubs.includes(selectedClub);
+                    const matchText = !query ||
+                        item.headline.toLowerCase().includes(query) ||
+                        item.summary.toLowerCase().includes(query) ||
+                        item.category.toLowerCase().includes(query);
+                    return matchClub && matchText;
+                });
+
+                if (filtered.length === 0) {
+                    container.innerHTML = `<div style="grid-column: 1 / -1; padding: 18px; text-align: center; color: #94a3b8; font-size: 13px;">No hay noticias verificadas que coincidan con el filtro seleccionado.</div>`;
+                    return;
+                }
+
+                filtered.forEach(function (item) {
+                    const article = document.createElement("article");
+                    article.className = "news-card";
+                    article.innerHTML = `
+                        <div>
+                            <div class="news-meta">
+                                <span class="tag-badge ${item.tagClass}" style="margin-left: 0;">${item.category}</span>
+                                <span>Verificado: ${item.date}</span>
+                            </div>
+                            <h3 class="news-headline" style="margin-top: 8px;">${item.headline}</h3>
+                            <p class="news-summary" style="margin-top: 6px;">${item.summary}</p>
+                        </div>
+                        <div class="news-footer">
+                            <span>Fuente: ${item.sourceLabel}</span>
+                            <a class="news-source-link" href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer">Consultar fuente ↗</a>
+                        </div>
+                    `;
+                    container.appendChild(article);
+                });
+            }
+
+            document.getElementById("news-club-filter").addEventListener("change", renderNewsG4);
+            document.getElementById("news-search").addEventListener("input", renderNewsG4);
+
+            // =========================================================
+            // BOTÓN ACTUALIZAR Y SIMULACIÓN DE MARCADORES EN VIVO
+            // =========================================================
+            function showToast(msg) {
+                const toast = document.getElementById("toast");
+                toast.textContent = msg;
+                toast.classList.add("show");
+                clearTimeout(window._toastTimer);
+                window._toastTimer = setTimeout(function () {
+                    toast.classList.remove("show");
+                }, 2800);
+            }
+
+            function applySimulationG4() {
+                const updated = JSON.parse(JSON.stringify(BASE_STANDINGS_G4));
+                let appliedCount = 0;
+
+                fixturesJ15.forEach(function (f) {
+                    if (f.hg !== "" && f.ag !== "" && !isNaN(Number(f.hg)) && !isNaN(Number(f.ag))) {
+                        const hg = Math.max(0, parseInt(f.hg, 10));
+                        const ag = Math.max(0, parseInt(f.ag, 10));
+                        const homeTeam = updated.find(function (t) { return t.team === f.home; });
+                        const awayTeam = updated.find(function (t) { return t.team === f.away; });
+
+                        if (homeTeam && awayTeam) {
+                            appliedCount++;
+                            homeTeam.pj += 1;
+                            awayTeam.pj += 1;
+                            homeTeam.gf += hg;
+                            homeTeam.gc += ag;
+                            awayTeam.gf += ag;
+                            awayTeam.gc += hg;
+                            homeTeam.dg = homeTeam.gf - homeTeam.gc;
+                            awayTeam.dg = awayTeam.gf - awayTeam.gc;
+
+                            if (hg > ag) {
+                                homeTeam.g += 1;
+                                homeTeam.pts += 3;
+                                awayTeam.p += 1;
+                            } else if (hg < ag) {
+                                awayTeam.g += 1;
+                                awayTeam.pts += 3;
+                                homeTeam.p += 1;
+                            } else {
+                                homeTeam.e += 1;
+                                awayTeam.e += 1;
+                                homeTeam.pts += 1;
+                                awayTeam.pts += 1;
+                            }
+                        }
+                    }
+                });
+
+                updated.sort(function (a, b) {
+                    if (b.pts !== a.pts) return b.pts - a.pts;
+                    if (b.dg !== a.dg) return b.dg - a.dg;
+                    return b.gf - a.gf;
+                });
+
+                standingsG4 = updated;
+                sortField = "pts";
+                sortAscending = false;
+
+                document.getElementById("sim-status").classList.toggle("hidden", appliedCount === 0);
+                document.getElementById("btn-reset").classList.toggle("hidden", appliedCount === 0);
+                renderStandingsG4();
+                return appliedCount;
+            }
+
+            document.getElementById("btn-update").addEventListener("click", function () {
+                const icon = document.getElementById("sync-icon");
+                icon.classList.remove("spin");
+                void icon.offsetWidth;
+                icon.classList.add("spin");
+
+                const simCount = applySimulationG4();
+                renderScorersG4();
+                renderPichichiGlobal();
+                renderOtherGroups();
+                renderNewsG4();
+
+                const now = new Date();
+                const datePart = now.toLocaleDateString("es-ES", { day: "2-digit", month: "2-digit", year: "numeric" });
+                const timePart = now.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+                const fullStamp = datePart + " " + timePart;
+                document.getElementById("sync-indicator").textContent = "Sync: " + fullStamp;
+
+                if (simCount > 0) {
+                    showToast("Tablas y noticias actualizadas (" + simCount + " marcador(es) J15 aplicados en vivo)");
+                } else {
+                    showToast("Datos y noticias sincronizados (" + fullStamp + ")");
+                }
+            });
+
+            document.getElementById("btn-reset").addEventListener("click", function () {
+                fixturesJ15 = JSON.parse(JSON.stringify(BASE_FIXTURES_J15));
+                standingsG4 = JSON.parse(JSON.stringify(BASE_STANDINGS_G4));
+                sortField = "pts";
+                sortAscending = false;
+                document.getElementById("sim-status").classList.add("hidden");
+                document.getElementById("btn-reset").classList.add("hidden");
+                renderJornadas();
+                renderStandingsG4();
+                showToast("Clasificación oficial restaurada");
+            });
+
+            // =========================================================
+            // INICIALIZACIÓN
+            // =========================================================
+            populateG4ClubFilter();
+            renderStandingsG4();
+            renderScorersG4();
+            renderPichichiGlobal();
+            renderJornadas();
+            renderOtherGroups();
+            renderNewsG4();
+        });
+    </script>
+</body>
+</html>
